@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% block title %}Run history · APIGuard{% endblock %}
+{% block content %}<h1>Run history</h1>
+{% if runs %}<table><thead><tr><th>Recorded at (UTC)</th><th>Run</th></tr></thead><tbody>
+{% for run in runs %}<tr><td>{{ run.created }}</td><td><a href="{{ url_for('detail', run_id=run.id) }}">{{ run.id }}</a></td></tr>{% endfor %}
+</tbody></table>{% else %}<p>No runs yet. Use the review command to add your first run.</p>{% endif %}{% endblock %}
