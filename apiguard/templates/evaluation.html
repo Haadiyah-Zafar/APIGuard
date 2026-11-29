@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% block title %}Evaluation · APIGuard{% endblock %}
+{% block content %}<h1>Evaluation</h1>
+{% if evaluation %}<p>Held-out group · {{ evaluation.holdout }} · {{ evaluation.test_cases }} reviewed cases</p>
+<table><thead><tr><th>Metric</th><th>Rules only</th><th>Rules + ML filter</th></tr></thead><tbody>
+{% for key in ['tp','tn','fp','fn','precision','recall','false_positive_rate'] %}<tr><th>{{ key|replace('_',' ')|upper }}</th>{% for metrics in [evaluation.baseline,evaluation.filtered] %}<td>{{ metrics[key] if metrics[key] is not none else 'Undefined' }}</td>{% endfor %}</tr>{% endfor %}</tbody></table>
+{% if evaluation.missed %}<h2>Missed issue cases after filtering</h2><ul>{% for case in evaluation.missed %}<li>{{ case }}</li>{% endfor %}</ul>{% endif %}
+{% else %}<p>Run the evaluation command, then start the dashboard with its evaluation JSON file to compare the rules and the ML filter.</p>{% endif %}{% endblock %}

@@ -1,0 +1,10 @@
+{% extends 'base.html' %}{% block title %}Run details · APIGuard{% endblock %}
+{% block content %}<a href="{{ url_for('index') }}">← Run history</a><h1>{{ report.group }}</h1>
+<p>{{ report.created }} · {{ report.operations|length }} operations in the specification</p>
+<div class="cards">{% for outcome,n in counts.items() %}<a class="card" href="{{ url_for('detail',run_id=report.id,outcome=outcome) }}"><strong>{{ n }}</strong>{{ outcome|capitalize }}</a>{% endfor %}</div>
+<h2>Policy cases</h2>{% if selected %}<p>Filtered by {{ selected }}. <a href="{{ url_for('detail',run_id=report.id) }}">Show all</a></p>{% endif %}
+{% if rows %}<div class="tablewrap"><table><thead><tr><th>Case</th><th>Operation</th><th>Outcome</th><th>Severity</th><th>Review</th></tr></thead><tbody>
+{% for r in rows %}<tr><td><a href="{{ url_for('case_detail',run_id=report.id,case_id=r.id) }}">{{ r.id }}</a></td><td><code>{{ r.operation }}</code></td><td>{{ r.outcome }}</td><td>{{ r.severity or '—' }}</td><td>{{ r.review or 'Pending' }}</td></tr>{% endfor %}
+</tbody></table></div>{% else %}<p>No matching cases.</p>{% endif %}
+{% if report.uncovered %}<h2>Operations without a policy case</h2><ul>{% for op in report.uncovered %}<li><code>{{ op }}</code></li>{% endfor %}</ul>{% endif %}
+{% endblock %}
