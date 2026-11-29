@@ -1,0 +1,116 @@
+[
+  {
+    "group": "synthetic-training",
+    "id": "r1",
+    "check": "response_fields",
+    "outcome": "finding",
+    "review": "issue",
+    "facts": {
+      "status": 200,
+      "returned_fields": [
+        "name",
+        "grade"
+      ]
+    }
+  },
+  {
+    "group": "synthetic-training",
+    "id": "r2",
+    "check": "ownership",
+    "outcome": "finding",
+    "review": "issue",
+    "facts": {
+      "status": 200,
+      "relationship": "unrelated",
+      "protected_data": true
+    }
+  },
+  {
+    "group": "synthetic-training",
+    "id": "r3",
+    "check": "response_fields",
+    "outcome": "finding",
+    "review": "clear",
+    "facts": {
+      "status": 200,
+      "returned_fields": [
+        "name",
+        "public_alias"
+      ]
+    }
+  },
+  {
+    "group": "synthetic-training",
+    "id": "r4",
+    "check": "rate_limit",
+    "outcome": "finding",
+    "review": "clear",
+    "facts": {
+      "window_seconds": 60,
+      "attempted": 30,
+      "accepted": 22,
+      "complete": true
+    }
+  },
+  {
+    "group": "synthetic-training",
+    "id": "r5",
+    "check": "authentication",
+    "outcome": "finding",
+    "review": "issue",
+    "facts": {
+      "status": 200,
+      "authenticated": false,
+      "protected_data": true
+    }
+  },
+  {
+    "group": "synthetic-validation",
+    "id": "v1",
+    "check": "response_fields",
+    "outcome": "finding",
+    "review": "issue",
+    "facts": {
+      "status": 200,
+      "returned_fields": [
+        "display",
+        "private_note"
+      ]
+    }
+  },
+  {
+    "group": "synthetic-validation",
+    "id": "v2",
+    "check": "rate_limit",
+    "outcome": "finding",
+    "review": "clear",
+    "facts": {
+      "window_seconds": 30,
+      "attempted": 14,
+      "accepted": 12,
+      "complete": true
+    }
+  },
+  {
+    "group": "synthetic-validation",
+    "id": "v3",
+    "check": "ownership",
+    "outcome": "inconclusive",
+    "review": "issue",
+    "facts": {
+      "status": 200
+    }
+  },
+  {
+    "group": "synthetic-validation",
+    "id": "v4",
+    "check": "authentication",
+    "outcome": "pass",
+    "review": "clear",
+    "facts": {
+      "status": 403,
+      "authenticated": false,
+      "protected_data": false
+    }
+  }
+]
