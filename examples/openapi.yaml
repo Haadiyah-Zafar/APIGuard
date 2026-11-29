@@ -1,0 +1,23 @@
+openapi: 3.1.0
+info:
+  title: Course Records (synthetic)
+  version: '1.0'
+security: [{bearerAuth: []}]
+components:
+  securitySchemes:
+    bearerAuth: {type: http, scheme: bearer}
+paths:
+  /records/{id}:
+    parameters:
+      - {name: id, in: path, required: true, schema: {type: string}}
+    get:
+      responses: {'200': {description: Record}}
+    patch:
+      responses: {'200': {description: Updated record}}
+  /catalog:
+    get:
+      security: []
+      responses: {'200': {description: Public course list}}
+  /calendar:
+    get:
+      responses: {'200': {description: Calendar for the signed-in student}}

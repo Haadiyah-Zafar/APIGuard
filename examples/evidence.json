@@ -1,0 +1,50 @@
+{
+  "group": "synthetic-course-v1",
+  "observations": [
+    {
+      "case": "private-record",
+      "facts": {
+        "status": 200,
+        "relationship": "unrelated",
+        "protected_data": true
+      }
+    },
+    {
+      "case": "anonymous-record",
+      "facts": {
+        "status": 401,
+        "authenticated": false,
+        "protected_data": false
+      }
+    },
+    {
+      "case": "record-fields",
+      "facts": {
+        "status": 200,
+        "returned_fields": [
+          "name",
+          "course",
+          "grade"
+        ]
+      }
+    },
+    {
+      "case": "record-update",
+      "facts": {
+        "status": 200,
+        "persisted_fields": [
+          "name"
+        ]
+      }
+    },
+    {
+      "case": "catalog-budget",
+      "facts": {
+        "window_seconds": 60,
+        "attempted": 12,
+        "accepted": 12,
+        "complete": true
+      }
+    }
+  ]
+}

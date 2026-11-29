@@ -1,0 +1,48 @@
+{
+  "cases": [
+    {
+      "id": "private-record",
+      "operation": "GET /records/{id}",
+      "check": "ownership",
+      "expected": "deny"
+    },
+    {
+      "id": "anonymous-record",
+      "operation": "GET /records/{id}",
+      "check": "authentication",
+      "expected": "deny"
+    },
+    {
+      "id": "record-fields",
+      "operation": "GET /records/{id}",
+      "check": "response_fields",
+      "expected": [
+        "name",
+        "course"
+      ]
+    },
+    {
+      "id": "record-update",
+      "operation": "PATCH /records/{id}",
+      "check": "writable_fields",
+      "expected": [
+        "name"
+      ]
+    },
+    {
+      "id": "catalog-budget",
+      "operation": "GET /catalog",
+      "check": "rate_limit",
+      "expected": {
+        "window_seconds": 60,
+        "max_requests": 20
+      }
+    },
+    {
+      "id": "anonymous-update",
+      "operation": "PATCH /records/{id}",
+      "check": "authentication",
+      "expected": "deny"
+    }
+  ]
+}
