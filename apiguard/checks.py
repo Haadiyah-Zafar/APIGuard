@@ -42,8 +42,8 @@ def verify_expected(rule, expected):
     raise ValueError(f"Invalid policy for {rule}")
 
 
-def decide(rule, expected, facts):
-    """An observation can fail a policy, pass it, or leave it unresolved."""
+def validate_facts(rule, facts):
+    """Validate a normalized observation before recording or evaluating it."""
     allowed = {
         "ownership": {"status", "protected_data", "relationship"},
         "authentication": {"status", "protected_data", "authenticated"},
@@ -51,6 +51,8 @@ def decide(rule, expected, facts):
         "writable_fields": {"status", "persisted_fields"},
         "rate_limit": {"window_seconds", "attempted", "accepted", "complete"},
     }
+    if rule not in allowed:
+        raise ValueError("Unknown check")
     object_keys(facts, allowed[rule], rule)
     status = facts.get("status")
     if "status" in facts and (not integer(status, 100) or status > 599):
@@ -60,6 +62,20 @@ def decide(rule, expected, facts):
             raise ValueError(f"Expected a boolean for {key}")
     if "relationship" in facts and facts["relationship"] not in ("unrelated", "owner", "shared"):
         raise ValueError("Unknown ownership relationship")
+    for key in ("returned_fields", "persisted_fields"):
+        if key in facts:
+            field_names(facts[key])
+    for key in ("window_seconds", "attempted", "accepted"):
+        if key in facts and not integer(facts[key], 1 if key == "window_seconds" else 0):
+            raise ValueError(f"Invalid rate observation {key}")
+    if "attempted" in facts and "accepted" in facts and facts["accepted"] > facts["attempted"]:
+        raise ValueError("Accepted count exceeds attempted count")
+
+
+def decide(rule, expected, facts):
+    """An observation can fail a policy, pass it, or leave it unresolved."""
+    validate_facts(rule, facts)
+    status = facts.get("status")
     if rule in {"ownership", "authentication"}:
         relevant = (facts.get("relationship") == "unrelated" if rule == "ownership"
                     else facts.get("authenticated") is False)
@@ -70,18 +86,13 @@ def decide(rule, expected, facts):
     elif rule in {"response_fields", "writable_fields"}:
         key = "returned_fields" if rule == "response_fields" else "persisted_fields"
         if key in facts:
-            names = field_names(facts[key])
+            names = facts[key]
             if set(names) - set(expected):
                 return "finding"
             if status is not None and 200 <= status < 300:
                 return "pass"
     else:
-        for key in ("window_seconds", "attempted", "accepted"):
-            if key in facts and not integer(facts[key], 1 if key == "window_seconds" else 0):
-                raise ValueError(f"Invalid rate observation {key}")
         attempted, accepted = facts.get("attempted"), facts.get("accepted")
-        if attempted is not None and accepted is not None and accepted > attempted:
-            raise ValueError("Accepted count exceeds attempted count")
         if (facts.get("window_seconds") == expected["window_seconds"] and facts.get("complete")
                 and attempted is not None and accepted is not None and attempted > expected["max_requests"]):
             return "finding" if accepted > expected["max_requests"] else "pass"
