@@ -11,6 +11,7 @@ from time import perf_counter
 import yaml
 
 from .checks import CASE_ID, analyze, object_keys
+from .comparison import compare_runs
 from .evaluation import evaluate, score
 from .reports import export, get_run, save_run
 from .spec import inventory, read_document
@@ -100,6 +101,10 @@ def main(argv=None):
     report.add_argument("run_id")
     report.add_argument("--db", default=DB)
     report.add_argument("--out", required=True)
+    compare = commands.add_parser("compare", help="Compare two saved runs for the same source group")
+    compare.add_argument("earlier")
+    compare.add_argument("later")
+    compare.add_argument("--db", default=DB)
     args = parser.parse_args(argv)
     try:
         if args.command == "inventory":
@@ -108,6 +113,8 @@ def main(argv=None):
             review(args)
         elif args.command == "export":
             export(args.out, get_run(args.db, args.run_id))
+        elif args.command == "compare":
+            print(json.dumps(compare_runs(args.db, args.earlier, args.later), indent=2))
         elif args.command == "dataset":
             dataset(args)
         elif args.command == "evaluate":

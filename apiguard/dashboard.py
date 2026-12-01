@@ -3,6 +3,7 @@ import os
 import secrets
 
 from flask import Flask, abort, redirect, render_template, request, session, url_for
+from .comparison import compare_runs
 
 from .reports import get_run, runs, set_review
 
@@ -58,5 +59,21 @@ def create_app(db_path, evaluation=None):
     @app.get("/evaluation")
     def metrics():
         return render_template("evaluation.html", evaluation=evaluation)
+
+    @app.get("/compare")
+    def compare():
+        earlier, later = (request.args.get(key, "") for key in ("earlier", "later"))
+        report, error, status = None, None, 200
+        if earlier or later:
+            try:
+                if not (earlier and later):
+                    raise ValueError("Choose both an earlier and a later run")
+                report = compare_runs(db_path, earlier, later)
+            except ValueError as exc:
+                error, status = str(exc), 400
+            except KeyError:
+                error, status = "One of the selected runs could not be found", 404
+        return render_template("compare.html", runs=runs(db_path), earlier=earlier, later=later,
+                               report=report, error=error), status
 
     return app

@@ -39,6 +39,10 @@ Stop the first dashboard with Ctrl+C before starting it again. On the Evaluation
 
 The application operates on files and includes a loopback-only review dashboard. It does not log into target APIs, generate cross-account requests, or produce live scanner measurements. The included data is synthetic. Results for crAPI and VAmPI require separate, independently labeled observations from those targets. [Evidence format and coverage](docs/evidence.md) · [Evaluation methodology](docs/evaluation.md)
 
+## Record and compare runs
+
+To rehearse the evidence recorder and release comparison together, follow the [PowerShell demonstration and speaker guide](docs/demo-walkthrough.md). Use `python -m apiguard compare EARLIER_RUN_ID LATER_RUN_ID` or open **Compare runs** in the local dashboard.
+
 ## Test
 
 ```sh

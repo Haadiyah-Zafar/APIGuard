@@ -1,0 +1,21 @@
+{% extends 'base.html' %}{% block title %}Compare runs · APIGuard{% endblock %}
+{% block content %}
+<h1>Compare runs</h1>
+{% if runs|length < 2 %}<p>Save two runs for the same source group to compare their cases.</p>
+{% else %}
+<form method="get"><label for="earlier">Earlier run</label>
+<select id="earlier" name="earlier" required><option value="">Choose a run</option>
+{% for run in runs %}<option value="{{ run.id }}"{% if run.id == earlier %} selected{% endif %}>{{ run.created }} · {{ run.id }}</option>{% endfor %}</select>
+<label for="later">Later run</label><select id="later" name="later" required><option value="">Choose a run</option>
+{% for run in runs %}<option value="{{ run.id }}"{% if run.id == later %} selected{% endif %}>{{ run.created }} · {{ run.id }}</option>{% endfor %}</select>
+<button type="submit">Compare</button></form>
+{% endif %}
+{% if error %}<p role="alert">{{ error }}</p>{% endif %}
+{% if report %}
+<h2>{{ report.group }}</h2>
+<p>{% for label, count in report.counts.items() %}{{ label }} ({{ count }}){% if not loop.last %} · {% endif %}{% endfor %}</p>
+<div class="tablewrap"><table><thead><tr><th>Case</th><th>Earlier outcome</th><th>Later outcome</th><th>Change</th></tr></thead>
+<tbody>{% for row in report.cases %}<tr><th>{{ row.id }}</th>
+{% for run_id, outcome in [(earlier, row.earlier), (later, row.later)] %}<td>{% if outcome %}<a href="{{ url_for('case_detail',run_id=run_id,case_id=row.id) }}">{{ outcome }}</a>{% else %}Case absent{% endif %}</td>{% endfor %}
+<td>{{ row.change }}</td></tr>{% endfor %}</tbody></table></div>
+{% endif %}{% endblock %}
