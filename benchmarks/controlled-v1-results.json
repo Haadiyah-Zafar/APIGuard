@@ -617,8 +617,8 @@
       "lab-7c996c213980bfe181cca375",
       "lab-8300109a5e988b0e544abc70"
     ],
-    "dataset_sha256": "c49fae215a3e1422acbfefc31c178d5c21986d34e84a1944e751c17b9f4f5e53",
-    "elapsed_seconds": 1.183,
+    "dataset_sha256": "ae82615958c0c25ce36bf551acc44338c0e5421a9a9768d83edaa61695a55fb5",
+    "elapsed_seconds": 4.327,
     "limitations": [
       "Ten configurations share one fixture implementation and 60 scenario templates.",
       "Labels come from controlled responses and state checks, with no independent human adjudication.",

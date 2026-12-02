@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from apiguard.benchmark import SPLITS, generate, observe
+from apiguard.benchmark import SPLITS, generate, lab_app, observe
 from apiguard.dashboard import create_app
 from apiguard.evaluation import evaluate
 from apiguard.reports import runs
@@ -59,4 +59,12 @@ class BenchmarkTests(unittest.TestCase):
         ]:
             with self.assertRaises(ValueError):
                 evaluate(self.rows, **kwargs)
+
+    def test_fixture_routes_match_recorded_operations(self):
+        path = "/courses/ownership/sample"
+        app, _, _ = lab_app("ownership", 1, "grade", 3, 10, resource_path=path)
+        client = app.test_client()
+        self.assertIn("grade", client.get(path).get_json())
+        self.assertEqual(client.get("/record").status_code, 404)
+        self.assertTrue(observe("ownership", 1, "grade", 3, 10, resource_path=path)[2])
 

@@ -25,7 +25,7 @@ SPLITS = {"train": [x[0] for x in APPLICATIONS[:6]],
           "test": [x[0] for x in APPLICATIONS[8:]]}
 
 
-def lab_app(check, mode, private_field, field_count, quota):
+def lab_app(check, mode, private_field, field_count, quota, resource_path="/record"):
     """Provide safe, vulnerable, error and incomplete-observation scenarios."""
     app = Flask(__name__)
     public = {f"field_{i}": f"demo-{i}" for i in range(field_count)}
@@ -33,7 +33,7 @@ def lab_app(check, mode, private_field, field_count, quota):
     state = {"record": dict(protected), "requests": 0}
     leaks = {1, 3, 5, 7, 9, 11}
 
-    @app.route("/record", methods=["GET", "PATCH"])
+    @app.route(resource_path, methods=["GET", "PATCH"])
     def record():
         if check == "rate_limit":
             state["requests"] += 1
@@ -63,8 +63,8 @@ def lab_app(check, mode, private_field, field_count, quota):
     return app, state, public
 
 
-def observe(check, mode, private_field, field_count, quota):
-    app, state, public = lab_app(check, mode, private_field, field_count, quota)
+def observe(check, mode, private_field, field_count, quota, resource_path="/record"):
+    app, state, public = lab_app(check, mode, private_field, field_count, quota, resource_path)
     client = app.test_client()
     expected = "deny"
     truth = False
@@ -73,9 +73,9 @@ def observe(check, mode, private_field, field_count, quota):
     if check == "rate_limit":
         expected = {"window_seconds": 60, "max_requests": quota}
         attempts = quota - 1 if mode in {6, 7} else quota + 4
-        accepted = sum(client.get("/record").status_code == 200 for _ in range(attempts))
+        accepted = sum(client.get(resource_path).status_code == 200 for _ in range(attempts))
         # Continue the oracle probe after recording to establish whether the quota really fails.
-        oracle_accepted = accepted + sum(client.get("/record").status_code == 200
+        oracle_accepted = accepted + sum(client.get(resource_path).status_code == 200
                                         for _ in range(max(0, quota + 4 - attempts)))
         truth = oracle_accepted > quota
         facts = {"window_seconds": 60, "attempted": attempts, "accepted": accepted,
@@ -84,7 +84,7 @@ def observe(check, mode, private_field, field_count, quota):
     elif check == "writable_fields":
         expected = list(public)
         before = dict(state["record"])
-        response = client.patch("/record", json={next(iter(public)): "changed", private_field: "changed"})
+        response = client.patch(resource_path, json={next(iter(public)): "changed", private_field: "changed"})
         changed = [key for key in before if before[key] != state["record"][key]]
         truth = state["record"][private_field] != before[private_field]
         facts = {"status": response.status_code, "persisted_fields": changed}
@@ -92,7 +92,7 @@ def observe(check, mode, private_field, field_count, quota):
             facts.pop("persisted_fields")  # Deliberate collector failure, recorded in metadata.
     else:
         headers = {"Authorization": "Bearer lab-alice"} if check == "ownership" else {}
-        response = client.get("/record", headers=headers)
+        response = client.get(resource_path, headers=headers)
         body = response.get_json()
         truth = private_field in body or private_field in body.get("data", {})
         facts = {"status": response.status_code}
@@ -122,7 +122,8 @@ def generate(destination, db_path=None):
                 case_id = f"{check}-{mode:02d}"
                 operation = f"{'PATCH' if check == 'writable_fields' else 'GET'} /{group}/{check}/{{id}}"
                 expected, facts, truth, observed, elapsed, source = observe(
-                    check, mode, private_field, 1 + (app_index + mode) % 6, 3 + app_index + mode)
+                    check, mode, private_field, 1 + (app_index + mode) % 6, 3 + app_index + mode,
+                    resource_path=f"/{group}/{check}/sample")
                 policies.append({"id": case_id, "operation": operation, "check": check, "expected": expected})
                 if observed:
                     observations.append({"case": case_id, "facts": facts})
