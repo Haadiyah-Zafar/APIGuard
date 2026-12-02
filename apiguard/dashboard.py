@@ -1,14 +1,18 @@
 """Local dashboard for inspecting reports and recording human review labels."""
 import os
 import secrets
+import csv
+import io
+import json
+from pathlib import Path
 
-from flask import Flask, abort, redirect, render_template, request, session, url_for
+from flask import Flask, Response, abort, redirect, render_template, request, session, url_for
 from .comparison import compare_runs
 
-from .reports import get_run, runs, set_review
+from .reports import get_run, html_report, runs, set_review
 
 
-def create_app(db_path, evaluation=None):
+def create_app(db_path, evaluation=None, evaluation_path=None):
     app = Flask(__name__)
     app.config.update(SECRET_KEY=os.urandom(32), SESSION_COOKIE_SAMESITE="Strict",
                       TRUSTED_HOSTS=["localhost", "127.0.0.1", "[::1]"], MAX_CONTENT_LENGTH=8192)
@@ -21,7 +25,10 @@ def create_app(db_path, evaluation=None):
 
     @app.get("/")
     def index():
-        return render_template("runs.html", runs=runs(db_path))
+        reports = [get_run(db_path, r["id"]) for r in runs(db_path)]
+        totals = {kind: sum(row["outcome"] == kind for report in reports for row in report["results"])
+                  for kind in ("finding", "pass", "inconclusive", "unobserved")}
+        return render_template("runs.html", runs=reports, totals=totals)
 
     @app.get("/runs/<run_id>")
     def detail(run_id):
@@ -58,7 +65,60 @@ def create_app(db_path, evaluation=None):
 
     @app.get("/evaluation")
     def metrics():
-        return render_template("evaluation.html", evaluation=evaluation)
+        data, error = read_evaluation()
+        selected = {key: request.args.get(key, default) for key, default in
+                    [("split", "test"), ("result", ""), ("check", ""), ("q", "")]}
+        rows = data.get("cases", []) if data else []
+        rows = [r for r in rows if all(not selected[k] or r.get(k) == selected[k]
+                                      for k in ("split", "result", "check"))
+                and selected["q"].lower() in (r["group"] + " " + r["id"] + " " + r.get("operation", "")).lower()]
+        return render_template("evaluation.html", evaluation=data, error=error, rows=rows, selected=selected)
+
+    def read_evaluation():
+        if evaluation_path:
+            try:
+                data = json.loads(Path(evaluation_path).read_text(encoding="utf-8-sig"))
+                if not isinstance(data, dict) or not all(k in data for k in ("baseline", "filtered", "test_cases")):
+                    raise ValueError("Unexpected evaluation structure")
+                return data, None
+            except FileNotFoundError:
+                return None, None
+            except (OSError, ValueError) as exc:
+                return None, f"Cannot read evaluation results. {exc}"
+        return evaluation, None
+
+    @app.get("/evaluation/download/<format>")
+    def download_evaluation(format):
+        data, error = read_evaluation()
+        if not data:
+            abort(404)
+        if format == "json":
+            body, mime = json.dumps(data, indent=2), "application/json"
+        elif format == "csv":
+            stream = io.StringIO(newline="")
+            fields = ["split", "group", "id", "check", "truth", "outcome", "baseline_prediction",
+                      "ml_probability", "filtered_prediction", "result", "elapsed_ms"]
+            writer = csv.DictWriter(stream, fieldnames=fields, extrasaction="ignore")
+            writer.writeheader()
+            for row in data.get("cases", []):
+                # Spreadsheet formula injection protection for externally supplied datasets.
+                writer.writerow({k: "'" + str(v) if isinstance(v, str) and v.startswith(("=", "+", "-", "@", "\t", "\r")) else v
+                                 for k, v in row.items()})
+            body, mime = stream.getvalue(), "text/csv"
+        else:
+            abort(404)
+        return Response(body, mimetype=mime, headers={"Content-Disposition": f"attachment; filename=evaluation.{format}"})
+
+    @app.get("/runs/<run_id>/download/<format>")
+    def download_run(run_id, format):
+        report = load(run_id)
+        if format == "json":
+            body, mime = json.dumps(report, indent=2), "application/json"
+        elif format == "html":
+            body, mime = html_report(report), "text/html"
+        else:
+            abort(404)
+        return Response(body, mimetype=mime, headers={"Content-Disposition": f"attachment; filename=report.{format}"})
 
     @app.get("/compare")
     def compare():

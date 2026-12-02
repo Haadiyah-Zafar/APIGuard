@@ -1,8 +1,9 @@
 <!doctype html>
-<html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% block title %}APIGuard{% endblock %}</title>
 <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}"></head>
-<body><header><nav><a class="brand" href="{{ url_for('index') }}">APIGuard</a>
-<a href="{{ url_for('index') }}">Runs</a><a href="{{ url_for('compare') }}">Compare runs</a><a href="{{ url_for('metrics') }}">Evaluation</a></nav></header>
-<main>{% block content %}{% endblock %}</main></body></html>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Main navigation"><a class="brand" href="{{ url_for('index') }}"><span class="logo">A</span> APIGuard <small>SECURITY WORKBENCH</small></a>
+<div class="navlinks">{% for endpoint,label in [('index','Run history'),('metrics','Evaluation'),('compare','Compare runs')] %}<a href="{{ url_for(endpoint) }}" {% if request.endpoint == endpoint %}aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}</div><span class="local">Local workspace</span></nav></header>
+<main id="main">{% block content %}{% endblock %}</main>
+<footer>APIGuard / Evidence, review, and reproducible evaluation <span>Course project · Haadiyah Zafar</span></footer></body></html>

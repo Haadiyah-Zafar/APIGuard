@@ -1,21 +1,9 @@
-{% extends 'base.html' %}{% block title %}Compare runs · APIGuard{% endblock %}
-{% block content %}
-<h1>Compare runs</h1>
-{% if runs|length < 2 %}<p>Save two runs for the same source group to compare their cases.</p>
-{% else %}
-<form method="get"><label for="earlier">Earlier run</label>
-<select id="earlier" name="earlier" required><option value="">Choose a run</option>
-{% for run in runs %}<option value="{{ run.id }}"{% if run.id == earlier %} selected{% endif %}>{{ run.created }} · {{ run.id }}</option>{% endfor %}</select>
-<label for="later">Later run</label><select id="later" name="later" required><option value="">Choose a run</option>
-{% for run in runs %}<option value="{{ run.id }}"{% if run.id == later %} selected{% endif %}>{{ run.created }} · {{ run.id }}</option>{% endfor %}</select>
-<button type="submit">Compare</button></form>
-{% endif %}
-{% if error %}<p role="alert">{{ error }}</p>{% endif %}
-{% if report %}
-<h2>{{ report.group }}</h2>
-<p>{% for label, count in report.counts.items() %}{{ label }} ({{ count }}){% if not loop.last %} · {% endif %}{% endfor %}</p>
-<div class="tablewrap"><table><thead><tr><th>Case</th><th>Earlier outcome</th><th>Later outcome</th><th>Change</th></tr></thead>
-<tbody>{% for row in report.cases %}<tr><th>{{ row.id }}</th>
-{% for run_id, outcome in [(earlier, row.earlier), (later, row.later)] %}<td>{% if outcome %}<a href="{{ url_for('case_detail',run_id=run_id,case_id=row.id) }}">{{ outcome }}</a>{% else %}Case absent{% endif %}</td>{% endfor %}
-<td>{{ row.change }}</td></tr>{% endfor %}</tbody></table></div>
-{% endif %}{% endblock %}
+{% extends 'base.html' %}{% block title %}Compare runs | APIGuard{% endblock %}
+{% block content %}<div class="pagehead"><div><p class="eyebrow">REGRESSION REVIEW</p><h1>Compare runs</h1><p class="lede">Check what changed between two snapshots of the same API source group.</p></div></div>
+<section class="panel"><h2>Select the before and after runs</h2><p>Use the same source group and choose the earlier snapshot first. Benchmark groups represent different configurations and cannot be compared with each other.</p>
+{% if runs|length < 2 %}<p>Save two runs for the same source group to compare their cases.</p>{% else %}
+<form method="get" class="inlineform"><label for="earlier">Earlier run<select id="earlier" name="earlier" required><option value="">Choose earlier snapshot</option>{% for run in runs %}<option value="{{ run.id }}"{% if run.id == earlier %} selected{% endif %}>{{ run.created[:19] }} · {{ run.id }}</option>{% endfor %}</select></label>
+<label for="later">Later run<select id="later" name="later" required><option value="">Choose later snapshot</option>{% for run in runs %}<option value="{{ run.id }}"{% if run.id == later %} selected{% endif %}>{{ run.created[:19] }} · {{ run.id }}</option>{% endfor %}</select></label><button type="submit">Compare selected runs</button></form>{% endif %}</section>
+{% if error %}<p class="notice" role="alert">{{ error }}</p>{% endif %}
+{% if report %}<div class="pagehead"><h2>{{ report.group }}</h2></div><div class="cards">{% for label,count in report.counts.items() %}<div class="card"><span>{{ label }}</span><strong>{{ count }}</strong></div>{% endfor %}</div>
+<section class="panel"><div class="tablewrap"><table><thead><tr><th>Case</th><th>Earlier outcome</th><th>Later outcome</th><th>Change</th></tr></thead><tbody>{% for row in report.cases %}<tr><td>{{ row.id }}</td>{% for run_id,outcome in [(earlier,row.earlier),(later,row.later)] %}<td>{% if outcome %}<a href="{{ url_for('case_detail',run_id=run_id,case_id=row.id) }}">{{ outcome }}</a>{% else %}Case absent{% endif %}</td>{% endfor %}<td>{{ row.change }}</td></tr>{% endfor %}</tbody></table></div></section>{% endif %}{% endblock %}
