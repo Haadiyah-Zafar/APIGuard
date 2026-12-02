@@ -1,5 +1,8 @@
-{% extends 'base.html' %}{% block title %}Run history · APIGuard{% endblock %}
-{% block content %}<h1>Run history</h1>
-{% if runs %}<table><thead><tr><th>Recorded at (UTC)</th><th>Run</th></tr></thead><tbody>
-{% for run in runs %}<tr><td>{{ run.created }}</td><td><a href="{{ url_for('detail', run_id=run.id) }}">{{ run.id }}</a></td></tr>{% endfor %}
-</tbody></table>{% else %}<p>No runs yet. Use the review command to add your first run.</p>{% endif %}{% endblock %}
+{% extends 'base.html' %}{% block title %}Run history | APIGuard{% endblock %}
+{% block content %}<div class="pagehead"><div><p class="eyebrow">YOUR SECURITY WORKSPACE</p><h1>Run history</h1><p class="lede">Explore the evidence, inspect findings, and track changes across saved runs.</p></div><a class="button" href="{{ url_for('metrics') }}">View evaluation</a></div>
+<div class="cards"><div class="card"><span>Saved runs</span><strong>{{ runs|length }}</strong></div>
+{% for kind,count in totals.items() %}<div class="card {{ kind }}"><span>{{ kind|capitalize }}</span><strong>{{ count }}</strong></div>{% endfor %}</div>
+<section class="panel"><div class="sectionhead"><div><h2>All saved runs</h2><p>Open a run to see every finding, pass, inconclusive case, and unobserved case.</p></div><a class="button secondary" href="{{ url_for('compare') }}">Compare two runs</a></div>
+{% if runs %}<div class="tablewrap"><table><thead><tr><th>Source group</th><th>Recorded at (UTC)</th><th>Cases</th><th>Findings</th><th>Action</th></tr></thead><tbody>
+{% for run in runs %}<tr><td><strong>{{ run.group }}</strong><small class="block">{{ run.source|default('Recorded API evidence') }}</small></td><td><time>{{ run.created[:19]|replace('T',' ') }}</time></td><td>{{ run.results|length }}</td><td>{{ run.results|selectattr('outcome','equalto','finding')|list|length }}</td><td><a class="button secondary compact" href="{{ url_for('detail',run_id=run.id) }}">View results</a></td></tr>{% endfor %}</tbody></table></div>
+{% else %}<div class="empty"><h3>Create your first benchmark</h3><p>Run this in the project folder, then refresh this page.</p><pre>python -m apiguard benchmark</pre></div>{% endif %}</section>{% endblock %}
