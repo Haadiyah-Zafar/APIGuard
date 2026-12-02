@@ -87,16 +87,20 @@ def main(argv=None):
     show = commands.add_parser("serve", help="Open a loopback-only dashboard")
     show.add_argument("--db", default=DB)
     show.add_argument("--port", type=int, default=5050)
-    show.add_argument("--evaluation", help="Evaluation JSON to display")
+    show.add_argument("--evaluation", default="artifacts/evaluation/evaluation.json", help="Evaluation JSON to display (reloaded on refresh)")
     data = commands.add_parser("dataset", help="Export human-reviewed cases from selected runs")
     data.add_argument("--runs", required=True, nargs="+")
     data.add_argument("--db", default=DB)
     data.add_argument("--out", required=True)
     ev = commands.add_parser("evaluate", help="Fit a candidate filter and evaluate a held-out source group")
     ev.add_argument("--data", required=True)
-    ev.add_argument("--holdout", required=True)
-    ev.add_argument("--threshold", type=float, default=0.5)
+    ev.add_argument("--holdout", required=True, nargs="+")
+    ev.add_argument("--validation", nargs="+", help="Separate groups for automatic threshold selection")
+    ev.add_argument("--threshold", type=float, help="Fixed threshold; otherwise tune on validation, or use 0.5")
     ev.add_argument("--out", default="artifacts/evaluation")
+    bench = commands.add_parser("benchmark", help="Execute 600 controlled local API cases and evaluate the filter")
+    bench.add_argument("--out", default="artifacts/evaluation")
+    bench.add_argument("--db", default=DB)
     report = commands.add_parser("export", help="Export an existing run with current human labels")
     report.add_argument("run_id")
     report.add_argument("--db", default=DB)
@@ -118,17 +122,23 @@ def main(argv=None):
         elif args.command == "dataset":
             dataset(args)
         elif args.command == "evaluate":
-            model, summary = evaluate(read_json(args.data), args.holdout, args.threshold)
+            threshold = args.threshold if args.threshold is not None else (None if args.validation else 0.5)
+            model, summary = evaluate(read_json(args.data), args.holdout, threshold, validation=args.validation)
             write_json(Path(args.out) / "model.json", model)
             write_json(Path(args.out) / "evaluation.json", summary)
-            print(json.dumps(summary, indent=2))
+            print(json.dumps({k: v for k, v in summary.items() if k != "cases"}, indent=2))
+        elif args.command == "benchmark":
+            from .benchmark import run_benchmark
+            summary = run_benchmark(args.out, args.db)
+            print(json.dumps({"cases": summary["dataset"]["cases"], "splits": summary["dataset"]["split_counts"],
+                              "training_findings": summary["training_findings"], "threshold": summary["threshold"],
+                              "baseline": summary["baseline"], "filtered": summary["filtered"], "output": args.out}, indent=2))
         else:
             from .dashboard import create_app
 
-            data = read_json(args.evaluation) if args.evaluation else None
             if not 1 <= args.port <= 65535:
                 raise ValueError("Port must be between 1 and 65535")
-            create_app(args.db, data).run(host="127.0.0.1", port=args.port, debug=False)
+            create_app(args.db, evaluation_path=args.evaluation).run(host="127.0.0.1", port=args.port, debug=False)
     except (ValueError, OSError, sqlite3.Error, yaml.YAMLError, KeyError) as exc:
         print(f"APIGuard: {exc}", file=sys.stderr)
         return 2

@@ -1,0 +1,1188 @@
+{
+  "schema": 2,
+  "holdout": [
+    "reservations",
+    "subscriptions"
+  ],
+  "training_findings": 126,
+  "test_cases": 120,
+  "threshold": 0.4,
+  "baseline": {
+    "tp": 34,
+    "tn": 52,
+    "fp": 8,
+    "fn": 26,
+    "precision": 0.8095,
+    "recall": 0.5667,
+    "false_positive_rate": 0.1333,
+    "f1": 0.6667,
+    "accuracy": 0.7167,
+    "support": 120
+  },
+  "filtered": {
+    "tp": 33,
+    "tn": 60,
+    "fp": 0,
+    "fn": 27,
+    "precision": 1.0,
+    "recall": 0.55,
+    "false_positive_rate": 0.0,
+    "f1": 0.7097,
+    "accuracy": 0.775,
+    "support": 120
+  },
+  "missed": [
+    "ownership-05",
+    "ownership-07",
+    "ownership-11",
+    "authentication-05",
+    "authentication-07",
+    "authentication-11",
+    "response_fields-05",
+    "response_fields-11",
+    "writable_fields-07",
+    "writable_fields-11",
+    "rate_limit-07",
+    "rate_limit-09",
+    "rate_limit-11",
+    "ownership-05",
+    "ownership-07",
+    "ownership-11",
+    "authentication-05",
+    "authentication-07",
+    "authentication-11",
+    "response_fields-03",
+    "response_fields-05",
+    "response_fields-11",
+    "writable_fields-07",
+    "writable_fields-11",
+    "rate_limit-07",
+    "rate_limit-09",
+    "rate_limit-11"
+  ],
+  "splits": {
+    "train": {
+      "groups": [
+        "bookings",
+        "courses",
+        "invoices",
+        "orders",
+        "projects",
+        "tickets"
+      ],
+      "cases": 360,
+      "labels": {
+        "clear": 180,
+        "issue": 180
+      },
+      "outcomes": {
+        "pass": 126,
+        "finding": 126,
+        "inconclusive": 78,
+        "unobserved": 30
+      }
+    },
+    "validation": {
+      "groups": [
+        "memberships",
+        "shipments"
+      ],
+      "cases": 120,
+      "labels": {
+        "clear": 60,
+        "issue": 60
+      },
+      "outcomes": {
+        "pass": 42,
+        "finding": 42,
+        "inconclusive": 26,
+        "unobserved": 10
+      }
+    },
+    "test": {
+      "groups": [
+        "reservations",
+        "subscriptions"
+      ],
+      "cases": 120,
+      "labels": {
+        "clear": 60,
+        "issue": 60
+      },
+      "outcomes": {
+        "pass": 42,
+        "finding": 42,
+        "inconclusive": 26,
+        "unobserved": 10
+      }
+    }
+  },
+  "selection": {
+    "method": "validation F1, recall, lower threshold",
+    "candidates": [
+      {
+        "threshold": 0.05,
+        "tp": 34,
+        "tn": 52,
+        "fp": 8,
+        "fn": 26,
+        "precision": 0.8095,
+        "recall": 0.5667,
+        "false_positive_rate": 0.1333,
+        "f1": 0.6667,
+        "accuracy": 0.7167,
+        "support": 120
+      },
+      {
+        "threshold": 0.1,
+        "tp": 34,
+        "tn": 52,
+        "fp": 8,
+        "fn": 26,
+        "precision": 0.8095,
+        "recall": 0.5667,
+        "false_positive_rate": 0.1333,
+        "f1": 0.6667,
+        "accuracy": 0.7167,
+        "support": 120
+      },
+      {
+        "threshold": 0.15,
+        "tp": 34,
+        "tn": 52,
+        "fp": 8,
+        "fn": 26,
+        "precision": 0.8095,
+        "recall": 0.5667,
+        "false_positive_rate": 0.1333,
+        "f1": 0.6667,
+        "accuracy": 0.7167,
+        "support": 120
+      },
+      {
+        "threshold": 0.2,
+        "tp": 34,
+        "tn": 52,
+        "fp": 8,
+        "fn": 26,
+        "precision": 0.8095,
+        "recall": 0.5667,
+        "false_positive_rate": 0.1333,
+        "f1": 0.6667,
+        "accuracy": 0.7167,
+        "support": 120
+      },
+      {
+        "threshold": 0.25,
+        "tp": 34,
+        "tn": 52,
+        "fp": 8,
+        "fn": 26,
+        "precision": 0.8095,
+        "recall": 0.5667,
+        "false_positive_rate": 0.1333,
+        "f1": 0.6667,
+        "accuracy": 0.7167,
+        "support": 120
+      },
+      {
+        "threshold": 0.3,
+        "tp": 34,
+        "tn": 52,
+        "fp": 8,
+        "fn": 26,
+        "precision": 0.8095,
+        "recall": 0.5667,
+        "false_positive_rate": 0.1333,
+        "f1": 0.6667,
+        "accuracy": 0.7167,
+        "support": 120
+      },
+      {
+        "threshold": 0.35,
+        "tp": 34,
+        "tn": 56,
+        "fp": 4,
+        "fn": 26,
+        "precision": 0.8947,
+        "recall": 0.5667,
+        "false_positive_rate": 0.0667,
+        "f1": 0.6939,
+        "accuracy": 0.75,
+        "support": 120
+      },
+      {
+        "threshold": 0.4,
+        "tp": 34,
+        "tn": 60,
+        "fp": 0,
+        "fn": 26,
+        "precision": 1.0,
+        "recall": 0.5667,
+        "false_positive_rate": 0.0,
+        "f1": 0.7234,
+        "accuracy": 0.7833,
+        "support": 120
+      },
+      {
+        "threshold": 0.45,
+        "tp": 32,
+        "tn": 60,
+        "fp": 0,
+        "fn": 28,
+        "precision": 1.0,
+        "recall": 0.5333,
+        "false_positive_rate": 0.0,
+        "f1": 0.6957,
+        "accuracy": 0.7667,
+        "support": 120
+      },
+      {
+        "threshold": 0.5,
+        "tp": 32,
+        "tn": 60,
+        "fp": 0,
+        "fn": 28,
+        "precision": 1.0,
+        "recall": 0.5333,
+        "false_positive_rate": 0.0,
+        "f1": 0.6957,
+        "accuracy": 0.7667,
+        "support": 120
+      },
+      {
+        "threshold": 0.55,
+        "tp": 32,
+        "tn": 60,
+        "fp": 0,
+        "fn": 28,
+        "precision": 1.0,
+        "recall": 0.5333,
+        "false_positive_rate": 0.0,
+        "f1": 0.6957,
+        "accuracy": 0.7667,
+        "support": 120
+      },
+      {
+        "threshold": 0.6,
+        "tp": 32,
+        "tn": 60,
+        "fp": 0,
+        "fn": 28,
+        "precision": 1.0,
+        "recall": 0.5333,
+        "false_positive_rate": 0.0,
+        "f1": 0.6957,
+        "accuracy": 0.7667,
+        "support": 120
+      },
+      {
+        "threshold": 0.65,
+        "tp": 32,
+        "tn": 60,
+        "fp": 0,
+        "fn": 28,
+        "precision": 1.0,
+        "recall": 0.5333,
+        "false_positive_rate": 0.0,
+        "f1": 0.6957,
+        "accuracy": 0.7667,
+        "support": 120
+      },
+      {
+        "threshold": 0.7,
+        "tp": 32,
+        "tn": 60,
+        "fp": 0,
+        "fn": 28,
+        "precision": 1.0,
+        "recall": 0.5333,
+        "false_positive_rate": 0.0,
+        "f1": 0.6957,
+        "accuracy": 0.7667,
+        "support": 120
+      },
+      {
+        "threshold": 0.75,
+        "tp": 32,
+        "tn": 60,
+        "fp": 0,
+        "fn": 28,
+        "precision": 1.0,
+        "recall": 0.5333,
+        "false_positive_rate": 0.0,
+        "f1": 0.6957,
+        "accuracy": 0.7667,
+        "support": 120
+      },
+      {
+        "threshold": 0.8,
+        "tp": 32,
+        "tn": 60,
+        "fp": 0,
+        "fn": 28,
+        "precision": 1.0,
+        "recall": 0.5333,
+        "false_positive_rate": 0.0,
+        "f1": 0.6957,
+        "accuracy": 0.7667,
+        "support": 120
+      },
+      {
+        "threshold": 0.85,
+        "tp": 32,
+        "tn": 60,
+        "fp": 0,
+        "fn": 28,
+        "precision": 1.0,
+        "recall": 0.5333,
+        "false_positive_rate": 0.0,
+        "f1": 0.6957,
+        "accuracy": 0.7667,
+        "support": 120
+      },
+      {
+        "threshold": 0.9,
+        "tp": 26,
+        "tn": 60,
+        "fp": 0,
+        "fn": 34,
+        "precision": 1.0,
+        "recall": 0.4333,
+        "false_positive_rate": 0.0,
+        "f1": 0.6047,
+        "accuracy": 0.7167,
+        "support": 120
+      },
+      {
+        "threshold": 0.95,
+        "tp": 22,
+        "tn": 60,
+        "fp": 0,
+        "fn": 38,
+        "precision": 1.0,
+        "recall": 0.3667,
+        "false_positive_rate": 0.0,
+        "f1": 0.5366,
+        "accuracy": 0.6833,
+        "support": 120
+      }
+    ]
+  },
+  "by_check": {
+    "ownership": {
+      "baseline": {
+        "tp": 6,
+        "tn": 12,
+        "fp": 0,
+        "fn": 6,
+        "precision": 1.0,
+        "recall": 0.5,
+        "false_positive_rate": 0.0,
+        "f1": 0.6667,
+        "accuracy": 0.75,
+        "support": 24
+      },
+      "filtered": {
+        "tp": 6,
+        "tn": 12,
+        "fp": 0,
+        "fn": 6,
+        "precision": 1.0,
+        "recall": 0.5,
+        "false_positive_rate": 0.0,
+        "f1": 0.6667,
+        "accuracy": 0.75,
+        "support": 24
+      }
+    },
+    "authentication": {
+      "baseline": {
+        "tp": 6,
+        "tn": 12,
+        "fp": 0,
+        "fn": 6,
+        "precision": 1.0,
+        "recall": 0.5,
+        "false_positive_rate": 0.0,
+        "f1": 0.6667,
+        "accuracy": 0.75,
+        "support": 24
+      },
+      "filtered": {
+        "tp": 6,
+        "tn": 12,
+        "fp": 0,
+        "fn": 6,
+        "precision": 1.0,
+        "recall": 0.5,
+        "false_positive_rate": 0.0,
+        "f1": 0.6667,
+        "accuracy": 0.75,
+        "support": 24
+      }
+    },
+    "response_fields": {
+      "baseline": {
+        "tp": 8,
+        "tn": 4,
+        "fp": 8,
+        "fn": 4,
+        "precision": 0.5,
+        "recall": 0.6667,
+        "false_positive_rate": 0.6667,
+        "f1": 0.5714,
+        "accuracy": 0.5,
+        "support": 24
+      },
+      "filtered": {
+        "tp": 7,
+        "tn": 12,
+        "fp": 0,
+        "fn": 5,
+        "precision": 1.0,
+        "recall": 0.5833,
+        "false_positive_rate": 0.0,
+        "f1": 0.7368,
+        "accuracy": 0.7917,
+        "support": 24
+      }
+    },
+    "writable_fields": {
+      "baseline": {
+        "tp": 8,
+        "tn": 12,
+        "fp": 0,
+        "fn": 4,
+        "precision": 1.0,
+        "recall": 0.6667,
+        "false_positive_rate": 0.0,
+        "f1": 0.8,
+        "accuracy": 0.8333,
+        "support": 24
+      },
+      "filtered": {
+        "tp": 8,
+        "tn": 12,
+        "fp": 0,
+        "fn": 4,
+        "precision": 1.0,
+        "recall": 0.6667,
+        "false_positive_rate": 0.0,
+        "f1": 0.8,
+        "accuracy": 0.8333,
+        "support": 24
+      }
+    },
+    "rate_limit": {
+      "baseline": {
+        "tp": 6,
+        "tn": 12,
+        "fp": 0,
+        "fn": 6,
+        "precision": 1.0,
+        "recall": 0.5,
+        "false_positive_rate": 0.0,
+        "f1": 0.6667,
+        "accuracy": 0.75,
+        "support": 24
+      },
+      "filtered": {
+        "tp": 6,
+        "tn": 12,
+        "fp": 0,
+        "fn": 6,
+        "precision": 1.0,
+        "recall": 0.5,
+        "false_positive_rate": 0.0,
+        "f1": 0.6667,
+        "accuracy": 0.75,
+        "support": 24
+      }
+    }
+  },
+  "by_group": {
+    "reservations": {
+      "baseline": {
+        "tp": 17,
+        "tn": 26,
+        "fp": 4,
+        "fn": 13,
+        "precision": 0.8095,
+        "recall": 0.5667,
+        "false_positive_rate": 0.1333,
+        "f1": 0.6667,
+        "accuracy": 0.7167,
+        "support": 60
+      },
+      "filtered": {
+        "tp": 17,
+        "tn": 30,
+        "fp": 0,
+        "fn": 13,
+        "precision": 1.0,
+        "recall": 0.5667,
+        "false_positive_rate": 0.0,
+        "f1": 0.7234,
+        "accuracy": 0.7833,
+        "support": 60
+      }
+    },
+    "subscriptions": {
+      "baseline": {
+        "tp": 17,
+        "tn": 26,
+        "fp": 4,
+        "fn": 13,
+        "precision": 0.8095,
+        "recall": 0.5667,
+        "false_positive_rate": 0.1333,
+        "f1": 0.6667,
+        "accuracy": 0.7167,
+        "support": 60
+      },
+      "filtered": {
+        "tp": 16,
+        "tn": 30,
+        "fp": 0,
+        "fn": 14,
+        "precision": 1.0,
+        "recall": 0.5333,
+        "false_positive_rate": 0.0,
+        "f1": 0.6957,
+        "accuracy": 0.7667,
+        "support": 60
+      }
+    }
+  },
+  "feature_audit": {
+    "train_unique_profiles": 32,
+    "test_profiles_seen_in_train": 120,
+    "note": "Group separation does not eliminate shared templates or feature profiles."
+  },
+  "status_filter": {
+    "tp": 28,
+    "tn": 60,
+    "fp": 0,
+    "fn": 32,
+    "precision": 1.0,
+    "recall": 0.4667,
+    "false_positive_rate": 0.0,
+    "f1": 0.6364,
+    "accuracy": 0.7333,
+    "support": 120
+  },
+  "dataset": {
+    "name": "APIGuard controlled API benchmark v1",
+    "source": "Local Flask fixtures",
+    "cases": 600,
+    "scenario_templates": 60,
+    "application_configurations": 10,
+    "split_groups": {
+      "train": [
+        "courses",
+        "orders",
+        "tickets",
+        "bookings",
+        "invoices",
+        "projects"
+      ],
+      "validation": [
+        "shipments",
+        "memberships"
+      ],
+      "test": [
+        "reservations",
+        "subscriptions"
+      ]
+    },
+    "split_counts": {
+      "train": 360,
+      "validation": 120,
+      "test": 120
+    },
+    "labels": {
+      "clear": 300,
+      "issue": 300
+    },
+    "run_ids": [
+      "lab-aa7b66eec05c80c015f0c6d6",
+      "lab-c8ec9161aec47ce2785b3751",
+      "lab-c04d8ad7d25b1b4ee34234be",
+      "lab-54139ec77032e4f7db2dab45",
+      "lab-b120dfc63581cd187925d271",
+      "lab-91aa307ec77b76d83fef0c03",
+      "lab-6f0e0740adc9900050a1b4b0",
+      "lab-d433bacc2e0e64a92a2e1297",
+      "lab-7c996c213980bfe181cca375",
+      "lab-8300109a5e988b0e544abc70"
+    ],
+    "dataset_sha256": "ae82615958c0c25ce36bf551acc44338c0e5421a9a9768d83edaa61695a55fb5",
+    "elapsed_seconds": 4.327,
+    "limitations": [
+      "Ten configurations share one fixture implementation and 60 scenario templates.",
+      "Labels come from controlled responses and state checks, with no independent human adjudication.",
+      "Quota observations use a logical window. They do not measure timing under load.",
+      "Results measure this local benchmark. Evaluation on crAPI and VAmPI remains pending."
+    ]
+  },
+  "scenario_holdout": {
+    "schema": 2,
+    "holdout": [
+      "scenario-08",
+      "scenario-09"
+    ],
+    "training_findings": 130,
+    "test_cases": 100,
+    "threshold": 0.55,
+    "baseline": {
+      "tp": 40,
+      "tn": 40,
+      "fp": 10,
+      "fn": 10,
+      "precision": 0.8,
+      "recall": 0.8,
+      "false_positive_rate": 0.2,
+      "f1": 0.8,
+      "accuracy": 0.8,
+      "support": 100
+    },
+    "filtered": {
+      "tp": 40,
+      "tn": 50,
+      "fp": 0,
+      "fn": 10,
+      "precision": 1.0,
+      "recall": 0.8,
+      "false_positive_rate": 0.0,
+      "f1": 0.8889,
+      "accuracy": 0.9,
+      "support": 100
+    },
+    "missed": [
+      "courses-rate_limit-09",
+      "orders-rate_limit-09",
+      "tickets-rate_limit-09",
+      "bookings-rate_limit-09",
+      "invoices-rate_limit-09",
+      "projects-rate_limit-09",
+      "shipments-rate_limit-09",
+      "memberships-rate_limit-09",
+      "reservations-rate_limit-09",
+      "subscriptions-rate_limit-09"
+    ],
+    "splits": {
+      "train": {
+        "groups": [
+          "scenario-00",
+          "scenario-01",
+          "scenario-02",
+          "scenario-03",
+          "scenario-06",
+          "scenario-07",
+          "scenario-10",
+          "scenario-11"
+        ],
+        "cases": 400,
+        "labels": {
+          "clear": 200,
+          "issue": 200
+        },
+        "outcomes": {
+          "pass": 140,
+          "finding": 130,
+          "inconclusive": 80,
+          "unobserved": 50
+        }
+      },
+      "validation": {
+        "groups": [
+          "scenario-04",
+          "scenario-05"
+        ],
+        "cases": 100,
+        "labels": {
+          "clear": 50,
+          "issue": 50
+        },
+        "outcomes": {
+          "pass": 40,
+          "inconclusive": 30,
+          "finding": 30
+        }
+      },
+      "test": {
+        "groups": [
+          "scenario-08",
+          "scenario-09"
+        ],
+        "cases": 100,
+        "labels": {
+          "clear": 50,
+          "issue": 50
+        },
+        "outcomes": {
+          "pass": 30,
+          "finding": 50,
+          "inconclusive": 20
+        }
+      }
+    },
+    "selection": {
+      "method": "validation F1, recall, lower threshold",
+      "candidates": [
+        {
+          "threshold": 0.05,
+          "tp": 20,
+          "tn": 40,
+          "fp": 10,
+          "fn": 30,
+          "precision": 0.6667,
+          "recall": 0.4,
+          "false_positive_rate": 0.2,
+          "f1": 0.5,
+          "accuracy": 0.6,
+          "support": 100
+        },
+        {
+          "threshold": 0.1,
+          "tp": 20,
+          "tn": 40,
+          "fp": 10,
+          "fn": 30,
+          "precision": 0.6667,
+          "recall": 0.4,
+          "false_positive_rate": 0.2,
+          "f1": 0.5,
+          "accuracy": 0.6,
+          "support": 100
+        },
+        {
+          "threshold": 0.15,
+          "tp": 20,
+          "tn": 40,
+          "fp": 10,
+          "fn": 30,
+          "precision": 0.6667,
+          "recall": 0.4,
+          "false_positive_rate": 0.2,
+          "f1": 0.5,
+          "accuracy": 0.6,
+          "support": 100
+        },
+        {
+          "threshold": 0.2,
+          "tp": 20,
+          "tn": 40,
+          "fp": 10,
+          "fn": 30,
+          "precision": 0.6667,
+          "recall": 0.4,
+          "false_positive_rate": 0.2,
+          "f1": 0.5,
+          "accuracy": 0.6,
+          "support": 100
+        },
+        {
+          "threshold": 0.25,
+          "tp": 20,
+          "tn": 40,
+          "fp": 10,
+          "fn": 30,
+          "precision": 0.6667,
+          "recall": 0.4,
+          "false_positive_rate": 0.2,
+          "f1": 0.5,
+          "accuracy": 0.6,
+          "support": 100
+        },
+        {
+          "threshold": 0.3,
+          "tp": 20,
+          "tn": 40,
+          "fp": 10,
+          "fn": 30,
+          "precision": 0.6667,
+          "recall": 0.4,
+          "false_positive_rate": 0.2,
+          "f1": 0.5,
+          "accuracy": 0.6,
+          "support": 100
+        },
+        {
+          "threshold": 0.35,
+          "tp": 20,
+          "tn": 40,
+          "fp": 10,
+          "fn": 30,
+          "precision": 0.6667,
+          "recall": 0.4,
+          "false_positive_rate": 0.2,
+          "f1": 0.5,
+          "accuracy": 0.6,
+          "support": 100
+        },
+        {
+          "threshold": 0.4,
+          "tp": 20,
+          "tn": 40,
+          "fp": 10,
+          "fn": 30,
+          "precision": 0.6667,
+          "recall": 0.4,
+          "false_positive_rate": 0.2,
+          "f1": 0.5,
+          "accuracy": 0.6,
+          "support": 100
+        },
+        {
+          "threshold": 0.45,
+          "tp": 20,
+          "tn": 40,
+          "fp": 10,
+          "fn": 30,
+          "precision": 0.6667,
+          "recall": 0.4,
+          "false_positive_rate": 0.2,
+          "f1": 0.5,
+          "accuracy": 0.6,
+          "support": 100
+        },
+        {
+          "threshold": 0.5,
+          "tp": 20,
+          "tn": 40,
+          "fp": 10,
+          "fn": 30,
+          "precision": 0.6667,
+          "recall": 0.4,
+          "false_positive_rate": 0.2,
+          "f1": 0.5,
+          "accuracy": 0.6,
+          "support": 100
+        },
+        {
+          "threshold": 0.55,
+          "tp": 20,
+          "tn": 50,
+          "fp": 0,
+          "fn": 30,
+          "precision": 1.0,
+          "recall": 0.4,
+          "false_positive_rate": 0.0,
+          "f1": 0.5714,
+          "accuracy": 0.7,
+          "support": 100
+        },
+        {
+          "threshold": 0.6,
+          "tp": 20,
+          "tn": 50,
+          "fp": 0,
+          "fn": 30,
+          "precision": 1.0,
+          "recall": 0.4,
+          "false_positive_rate": 0.0,
+          "f1": 0.5714,
+          "accuracy": 0.7,
+          "support": 100
+        },
+        {
+          "threshold": 0.65,
+          "tp": 20,
+          "tn": 50,
+          "fp": 0,
+          "fn": 30,
+          "precision": 1.0,
+          "recall": 0.4,
+          "false_positive_rate": 0.0,
+          "f1": 0.5714,
+          "accuracy": 0.7,
+          "support": 100
+        },
+        {
+          "threshold": 0.7,
+          "tp": 20,
+          "tn": 50,
+          "fp": 0,
+          "fn": 30,
+          "precision": 1.0,
+          "recall": 0.4,
+          "false_positive_rate": 0.0,
+          "f1": 0.5714,
+          "accuracy": 0.7,
+          "support": 100
+        },
+        {
+          "threshold": 0.75,
+          "tp": 20,
+          "tn": 50,
+          "fp": 0,
+          "fn": 30,
+          "precision": 1.0,
+          "recall": 0.4,
+          "false_positive_rate": 0.0,
+          "f1": 0.5714,
+          "accuracy": 0.7,
+          "support": 100
+        },
+        {
+          "threshold": 0.8,
+          "tp": 20,
+          "tn": 50,
+          "fp": 0,
+          "fn": 30,
+          "precision": 1.0,
+          "recall": 0.4,
+          "false_positive_rate": 0.0,
+          "f1": 0.5714,
+          "accuracy": 0.7,
+          "support": 100
+        },
+        {
+          "threshold": 0.85,
+          "tp": 20,
+          "tn": 50,
+          "fp": 0,
+          "fn": 30,
+          "precision": 1.0,
+          "recall": 0.4,
+          "false_positive_rate": 0.0,
+          "f1": 0.5714,
+          "accuracy": 0.7,
+          "support": 100
+        },
+        {
+          "threshold": 0.9,
+          "tp": 20,
+          "tn": 50,
+          "fp": 0,
+          "fn": 30,
+          "precision": 1.0,
+          "recall": 0.4,
+          "false_positive_rate": 0.0,
+          "f1": 0.5714,
+          "accuracy": 0.7,
+          "support": 100
+        },
+        {
+          "threshold": 0.95,
+          "tp": 20,
+          "tn": 50,
+          "fp": 0,
+          "fn": 30,
+          "precision": 1.0,
+          "recall": 0.4,
+          "false_positive_rate": 0.0,
+          "f1": 0.5714,
+          "accuracy": 0.7,
+          "support": 100
+        }
+      ]
+    },
+    "by_check": {
+      "ownership": {
+        "baseline": {
+          "tp": 10,
+          "tn": 10,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_positive_rate": 0.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "support": 20
+        },
+        "filtered": {
+          "tp": 10,
+          "tn": 10,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_positive_rate": 0.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "support": 20
+        }
+      },
+      "authentication": {
+        "baseline": {
+          "tp": 10,
+          "tn": 10,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_positive_rate": 0.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "support": 20
+        },
+        "filtered": {
+          "tp": 10,
+          "tn": 10,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_positive_rate": 0.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "support": 20
+        }
+      },
+      "response_fields": {
+        "baseline": {
+          "tp": 10,
+          "tn": 0,
+          "fp": 10,
+          "fn": 0,
+          "precision": 0.5,
+          "recall": 1.0,
+          "false_positive_rate": 1.0,
+          "f1": 0.6667,
+          "accuracy": 0.5,
+          "support": 20
+        },
+        "filtered": {
+          "tp": 10,
+          "tn": 10,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_positive_rate": 0.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "support": 20
+        }
+      },
+      "writable_fields": {
+        "baseline": {
+          "tp": 10,
+          "tn": 10,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_positive_rate": 0.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "support": 20
+        },
+        "filtered": {
+          "tp": 10,
+          "tn": 10,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_positive_rate": 0.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "support": 20
+        }
+      },
+      "rate_limit": {
+        "baseline": {
+          "tp": 0,
+          "tn": 10,
+          "fp": 0,
+          "fn": 10,
+          "precision": null,
+          "recall": 0.0,
+          "false_positive_rate": 0.0,
+          "f1": 0.0,
+          "accuracy": 0.5,
+          "support": 20
+        },
+        "filtered": {
+          "tp": 0,
+          "tn": 10,
+          "fp": 0,
+          "fn": 10,
+          "precision": null,
+          "recall": 0.0,
+          "false_positive_rate": 0.0,
+          "f1": 0.0,
+          "accuracy": 0.5,
+          "support": 20
+        }
+      }
+    },
+    "by_group": {
+      "scenario-08": {
+        "baseline": {
+          "tp": 0,
+          "tn": 40,
+          "fp": 10,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": null,
+          "false_positive_rate": 0.2,
+          "f1": 0.0,
+          "accuracy": 0.8,
+          "support": 50
+        },
+        "filtered": {
+          "tp": 0,
+          "tn": 50,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "false_positive_rate": 0.0,
+          "f1": null,
+          "accuracy": 1.0,
+          "support": 50
+        }
+      },
+      "scenario-09": {
+        "baseline": {
+          "tp": 40,
+          "tn": 0,
+          "fp": 0,
+          "fn": 10,
+          "precision": 1.0,
+          "recall": 0.8,
+          "false_positive_rate": null,
+          "f1": 0.8889,
+          "accuracy": 0.8,
+          "support": 50
+        },
+        "filtered": {
+          "tp": 40,
+          "tn": 0,
+          "fp": 0,
+          "fn": 10,
+          "precision": 1.0,
+          "recall": 0.8,
+          "false_positive_rate": null,
+          "f1": 0.8889,
+          "accuracy": 0.8,
+          "support": 50
+        }
+      }
+    },
+    "feature_audit": {
+      "train_unique_profiles": 29,
+      "test_profiles_seen_in_train": 100,
+      "note": "Group separation does not eliminate shared templates or feature profiles."
+    },
+    "status_filter": {
+      "tp": 40,
+      "tn": 50,
+      "fp": 0,
+      "fn": 10,
+      "precision": 1.0,
+      "recall": 0.8,
+      "false_positive_rate": 0.0,
+      "f1": 0.8889,
+      "accuracy": 0.9,
+      "support": 100
+    },
+    "description": "Additional stress evaluation on the same observations. Modes 08 and 09 are excluded from training and validation. Applications still share one fixture implementation."
+  }
+}
